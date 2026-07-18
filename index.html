@@ -3,76 +3,120 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Big Cat Hangman Body Parts</title>
+  <title>Spooky Stick-Figure Hangman</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Nosifer&family=Mulish:wght@500;700;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #fff8eb;
-      --card: #ffffff;
-      --navy: #173654;
-      --navy2: #244d73;
-      --line: #263b4f;
-      --soft: #f4ead8;
-      --green: #39a96b;
-      --red: #e05a47;
-      --yellow: #f9c74f;
-      --text: #172333;
-      --muted: #667085;
-      --shadow: 0 10px 25px rgba(23, 54, 84, 0.12);
+      --bg-deep: #0a0812;
+      --bg-mid: #14101f;
+      --card: #1b1526;
+      --card2: #201a2e;
+      --line: #f2e9ff;
+      --purple: #7b3fe4;
+      --purple-glow: #a774ff;
+      --orange: #ff7a1a;
+      --orange-glow: #ffb156;
+      --green: #38d39f;
+      --red: #ff4d5e;
+      --text: #ece6f7;
+      --muted: #9d8fc2;
+      --shadow: 0 20px 50px rgba(0,0,0,.65);
       --radius: 22px;
     }
 
     * { box-sizing: border-box; }
 
-    body {
+    html, body {
       margin: 0;
-      font-family: Arial, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-      background: radial-gradient(circle at top, #fffdf7, var(--bg));
-      color: var(--text);
       min-height: 100vh;
+    }
+
+    body {
+      font-family: 'Mulish', "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse 900px 500px at 15% -5%, rgba(123,63,228,.35), transparent 60%),
+        radial-gradient(ellipse 700px 500px at 90% 10%, rgba(255,122,26,.18), transparent 55%),
+        radial-gradient(ellipse 1000px 700px at 50% 120%, rgba(56,211,159,.10), transparent 60%),
+        var(--bg-deep);
       padding: 18px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* floating fog / bats layer */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle, rgba(255,255,255,.03) 1px, transparent 1.5px);
+      background-size: 26px 26px;
+      opacity: .5;
+      z-index: 0;
     }
 
     .app {
       max-width: 1180px;
       margin: 0 auto;
+      position: relative;
+      z-index: 1;
     }
 
     header {
-      background: linear-gradient(135deg, var(--navy), var(--navy2));
-      color: white;
+      background: linear-gradient(160deg, var(--card2), #120d1c 80%);
+      border: 1px solid rgba(167,116,255,.35);
       border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: var(--shadow);
+      padding: 26px 22px;
+      box-shadow: var(--shadow), inset 0 0 60px rgba(123,63,228,.08);
       text-align: center;
       position: relative;
       overflow: hidden;
     }
 
-    header::after {
-      content: "ABC";
+    header::before {
+      content: "🦇  🕸️  🦇";
       position: absolute;
-      right: 24px;
-      top: 8px;
-      font-size: 54px;
-      font-weight: 900;
-      opacity: 0.08;
-      letter-spacing: 6px;
+      top: 10px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 20px;
+      opacity: .55;
+      letter-spacing: 30px;
+    }
+
+    header::after {
+      content: "👻";
+      position: absolute;
+      right: 22px;
+      bottom: 6px;
+      font-size: 46px;
+      opacity: .18;
+      filter: blur(.3px);
     }
 
     h1 {
-      margin: 0;
-      font-size: clamp(30px, 5vw, 56px);
+      margin: 22px 0 0;
+      font-family: 'Nosifer', 'Creepster', cursive;
+      font-weight: 400;
+      font-size: clamp(28px, 5vw, 50px);
       letter-spacing: 2px;
+      color: var(--orange-glow);
+      text-shadow: 0 0 18px rgba(255,122,26,.55), 0 0 40px rgba(255,122,26,.25);
     }
 
     .subtitle {
-      margin: 6px 0 0;
-      font-size: clamp(15px, 2vw, 20px);
-      opacity: 0.95;
+      margin: 10px 0 0;
+      font-size: clamp(14px, 2vw, 18px);
+      color: var(--muted);
+      font-weight: 700;
     }
 
     .setup {
-      margin-top: 16px;
+      margin-top: 18px;
       display: flex;
       gap: 10px;
       justify-content: center;
@@ -82,33 +126,38 @@
     input {
       width: min(430px, 100%);
       padding: 15px 18px;
-      border: 3px solid #d8cbb7;
-      border-radius: 18px;
+      border: 2px solid rgba(167,116,255,.4);
+      border-radius: 16px;
       font-size: 18px;
       outline: none;
-      font-weight: 800;
+      font-weight: 900;
       text-transform: uppercase;
-      background: #fffaf2;
+      background: #120d1c;
+      color: var(--orange-glow);
+      letter-spacing: 2px;
     }
+    input::placeholder { color: #5c4f80; text-transform: none; letter-spacing: 0; font-weight: 700; }
+    input:focus { border-color: var(--purple-glow); box-shadow: 0 0 0 4px rgba(167,116,255,.2); }
 
     button {
       border: 0;
-      border-radius: 18px;
+      border-radius: 16px;
       padding: 14px 18px;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 900;
       cursor: pointer;
-      transition: transform .08s, opacity .15s, box-shadow .15s;
-      box-shadow: 0 5px 0 rgba(0,0,0,.12);
+      transition: transform .08s, opacity .15s, box-shadow .15s, filter .15s;
       touch-action: manipulation;
+      font-family: inherit;
     }
 
-    button:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,.12); }
+    button:active { transform: translateY(2px); }
+    button:hover { filter: brightness(1.1); }
 
-    .primary { background: var(--yellow); color: #2a260f; }
-    .secondary { background: white; color: var(--navy); }
-    .sound { background: #e6f4ff; color: var(--navy); }
-    .restart { background: #ffe2dc; color: #7d1e12; }
+    .primary { background: linear-gradient(160deg, var(--orange), #c9530a); color: #1a0d02; box-shadow: 0 6px 0 #7a3705, 0 0 20px rgba(255,122,26,.4); }
+    .secondary { background: linear-gradient(160deg, #2a2140, #1a1428); color: var(--purple-glow); border: 1px solid rgba(167,116,255,.4); box-shadow: 0 6px 0 #100c1c; }
+    .sound { background: linear-gradient(160deg, #23324a, #16202f); color: #7fd8e8; border: 1px solid rgba(127,216,232,.35); box-shadow: 0 6px 0 #0c141f; }
+    .restart { background: linear-gradient(160deg, #3a1420, #220a12); color: var(--red); border: 1px solid rgba(255,77,94,.45); box-shadow: 0 6px 0 #150408; }
 
     .main {
       display: grid;
@@ -118,8 +167,8 @@
     }
 
     .card {
-      background: rgba(255,255,255,.9);
-      border: 2px solid #eadfce;
+      background: linear-gradient(165deg, var(--card), #140f1f 85%);
+      border: 1px solid rgba(167,116,255,.22);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
       padding: 18px;
@@ -133,20 +182,36 @@
     }
 
     .svg-box {
-      background: #fffdf8;
-      border: 2px dashed #dfd2bf;
+      background:
+        radial-gradient(circle at 70% 20%, rgba(123,63,228,.18), transparent 55%),
+        #0f0a18;
+      border: 2px dashed rgba(167,116,255,.3);
       border-radius: 20px;
       padding: 10px;
+      position: relative;
+    }
+
+    .svg-box .moon {
+      position: absolute;
+      top: 14px;
+      left: 18px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fff6d8, #f4d98a);
+      box-shadow: 0 0 22px rgba(244,217,138,.55);
+      opacity: .8;
     }
 
     svg { width: 100%; height: auto; display: block; }
 
     .gallows {
-      stroke: var(--line);
+      stroke: var(--muted);
       stroke-width: 5;
       stroke-dasharray: 10 9;
       stroke-linecap: round;
       fill: none;
+      opacity: .8;
     }
 
     .body-part {
@@ -156,30 +221,38 @@
       fill: none;
       opacity: 0;
       transform-origin: center;
-      transition: opacity .25s ease, stroke-width .25s ease;
+      transition: opacity .3s ease, stroke-width .3s ease, filter .3s ease;
+      filter: drop-shadow(0 0 0 rgba(255,77,94,0));
     }
 
     .body-part.show {
       opacity: 1;
       stroke-width: 6;
+      filter: drop-shadow(0 0 6px rgba(255,77,94,.55));
     }
 
-    .face-dot { fill: var(--line); opacity: 0; transition: opacity .25s ease; }
-    .face-dot.show { opacity: 1; }
+    .face-dot { fill: var(--red); opacity: 0; transition: opacity .3s ease, filter .3s ease; }
+    .face-dot.show { opacity: 1; filter: drop-shadow(0 0 5px rgba(255,77,94,.9)); }
 
     .info-panel h2 {
       margin: 0 0 10px;
-      color: var(--navy);
-      font-size: 25px;
+      font-family: 'Creepster', cursive;
+      font-weight: 400;
+      letter-spacing: 1px;
+      color: var(--purple-glow);
+      font-size: 28px;
+      text-shadow: 0 0 12px rgba(167,116,255,.4);
     }
 
     .status {
-      background: var(--soft);
-      border-radius: 18px;
+      background: #120d1c;
+      border: 1px solid rgba(167,116,255,.25);
+      border-radius: 16px;
       padding: 12px;
       margin: 10px 0;
-      font-weight: 900;
+      font-weight: 800;
       line-height: 1.45;
+      color: var(--text);
     }
 
     .pill-row {
@@ -190,11 +263,12 @@
     }
 
     .pill {
-      background: #edf6ff;
-      color: var(--navy);
+      background: #1c1430;
+      color: var(--orange-glow);
+      border: 1px solid rgba(255,122,26,.3);
       border-radius: 999px;
       padding: 8px 12px;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 900;
     }
 
@@ -210,13 +284,14 @@
     .slot {
       width: clamp(30px, 5.4vw, 50px);
       height: clamp(42px, 7vw, 58px);
-      border-bottom: 5px solid var(--navy);
+      border-bottom: 5px solid var(--purple-glow);
       display: flex;
       justify-content: center;
       align-items: center;
       font-size: clamp(26px, 5vw, 44px);
-      color: var(--navy);
+      color: var(--orange-glow);
       font-weight: 900;
+      text-shadow: 0 0 10px rgba(255,122,26,.4);
     }
 
     .keyboard-title {
@@ -224,6 +299,9 @@
       margin: 10px 0 12px;
       color: var(--muted);
       font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
     }
 
     .keyboard {
@@ -244,23 +322,27 @@
       width: clamp(34px, 7vw, 56px);
       height: clamp(44px, 8vw, 58px);
       padding: 0;
-      background: #fffdf8;
-      color: #172333;
-      border: 2px solid #ddd0bd;
+      background: #17111f;
+      color: var(--text);
+      border: 1px solid rgba(167,116,255,.3);
       border-radius: 12px;
       font-size: clamp(16px, 3vw, 24px);
-      box-shadow: 0 4px 0 #d1c4b3;
+      font-weight: 900;
+      box-shadow: 0 4px 0 #0c0813;
     }
 
-    .key.correct { background: #dff8ea; border-color: var(--green); color: #126b3b; }
-    .key.wrong { background: #ffe0db; border-color: var(--red); color: #8c2416; }
-    .key:disabled { cursor: not-allowed; opacity: .85; }
+    .key.correct { background: rgba(56,211,159,.16); border-color: var(--green); color: #6bf0c2; box-shadow: 0 4px 0 #0b3325, 0 0 10px rgba(56,211,159,.35); }
+    .key.wrong { background: rgba(255,77,94,.16); border-color: var(--red); color: #ff8a97; box-shadow: 0 4px 0 #3a0d13, 0 0 10px rgba(255,77,94,.35); }
+    .key:disabled { cursor: not-allowed; opacity: .8; }
 
     .progress h3 {
       margin: 0 0 12px;
-      color: var(--navy);
+      font-family: 'Creepster', cursive;
+      font-weight: 400;
+      color: var(--orange-glow);
       font-size: 24px;
       text-align: center;
+      text-shadow: 0 0 10px rgba(255,122,26,.35);
     }
 
     .part-list {
@@ -276,21 +358,23 @@
       align-items: center;
       padding: 10px;
       border-radius: 14px;
-      background: #fffaf2;
-      border: 1px solid #eadfce;
+      background: #150f20;
+      border: 1px solid rgba(167,116,255,.18);
       font-weight: 800;
+      color: var(--text);
     }
 
     .part-item.active {
-      background: #e9f7ee;
-      border-color: #9bd8b4;
+      background: rgba(255,77,94,.12);
+      border-color: rgba(255,77,94,.5);
+      box-shadow: 0 0 12px rgba(255,77,94,.2);
     }
 
     .num {
       width: 28px;
       height: 28px;
       border-radius: 50%;
-      background: var(--navy);
+      background: linear-gradient(160deg, var(--purple), #4c1fa0);
       color: white;
       display: flex;
       align-items: center;
@@ -303,17 +387,19 @@
     .demo {
       margin-top: 18px;
       text-align: center;
-      background: #fffdf8;
-      border: 2px solid #eadfce;
+      background: linear-gradient(165deg, var(--card2), #120d1c);
+      border: 1px solid rgba(167,116,255,.22);
       border-radius: var(--radius);
       padding: 16px;
     }
 
     .demo-title {
-      color: var(--navy);
+      font-family: 'Creepster', cursive;
+      font-weight: 400;
+      color: var(--purple-glow);
       font-size: 22px;
-      font-weight: 900;
       margin-bottom: 8px;
+      letter-spacing: 1px;
     }
 
     .days {
@@ -324,25 +410,27 @@
     }
 
     .day-chip {
-      padding: 8px 10px;
+      padding: 8px 12px;
       border-radius: 12px;
-      background: var(--soft);
+      background: #1c1430;
       font-weight: 900;
-      color: var(--navy);
+      color: var(--orange-glow);
+      border: 1px solid rgba(255,122,26,.25);
       cursor: pointer;
     }
+    .day-chip:hover { background: #26193f; }
 
     .toast {
       position: fixed;
       left: 50%;
       bottom: 18px;
       transform: translateX(-50%);
-      background: var(--navy);
+      background: linear-gradient(160deg, var(--purple), #4c1fa0);
       color: white;
       padding: 14px 20px;
       border-radius: 999px;
       font-weight: 900;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow), 0 0 20px rgba(167,116,255,.5);
       opacity: 0;
       pointer-events: none;
       transition: opacity .2s ease;
@@ -370,8 +458,8 @@
 <body>
   <div class="app">
     <header>
-      <h1>HANGMAN BODY PARTS</h1>
-      <p class="subtitle">Guess the spelling! 틀리면 신체 부위가 하나씩 나와요.</p>
+      <h1>SPOOKY HANGMAN</h1>
+      <p class="subtitle">Guess the spelling! 틀리면 유령 졸라맨이 하나씩 완성돼요 👻</p>
       <div class="setup">
         <input id="wordInput" value="MONDAY" placeholder="문제 단어 입력 예: MONDAY" maxlength="18" />
         <button class="primary" id="startBtn">Start</button>
@@ -385,15 +473,16 @@
       <section class="card">
         <div class="board-wrap">
           <div class="svg-box">
-            <svg viewBox="0 0 420 420" aria-label="Hangman drawing">
-              <!-- dotted gallows -->
+            <div class="moon"></div>
+            <svg viewBox="0 0 420 420" aria-label="Spooky stick figure hangman drawing">
+              <!-- dotted gallows / dead tree -->
               <path class="gallows" d="M75 370 H250" />
               <path class="gallows" d="M105 370 V60" />
               <path class="gallows" d="M105 60 H285" />
               <path class="gallows" d="M105 120 L165 60" />
               <path class="gallows" d="M285 60 V105" />
 
-              <!-- body parts, shown step by step -->
+              <!-- stick figure body parts, shown step by step -->
               <circle id="part-head" class="body-part" cx="285" cy="138" r="34" />
               <path id="part-body" class="body-part" d="M285 172 V260" />
               <path id="part-leftArm" class="body-part" d="M285 195 L230 230" />
@@ -402,10 +491,10 @@
               <path id="part-rightLeg" class="body-part" d="M285 260 L325 325" />
               <path id="part-leftFoot" class="body-part" d="M245 325 H215" />
               <path id="part-rightFoot" class="body-part" d="M325 325 H355" />
-              <circle id="part-eye1" class="face-dot" cx="273" cy="132" r="4" />
-              <circle id="part-eye2" class="face-dot" cx="297" cy="132" r="4" />
+              <circle id="part-eye1" class="face-dot" cx="273" cy="132" r="4.5" />
+              <circle id="part-eye2" class="face-dot" cx="297" cy="132" r="4.5" />
               <path id="part-nose" class="body-part" d="M285 140 L278 154 H289" />
-              <path id="part-mouth" class="body-part" d="M272 160 Q285 171 299 160" />
+              <path id="part-mouth" class="body-part" d="M270 158 Q285 175 300 158 Q285 168 270 158 Z" />
               <path id="part-leftEar" class="body-part" d="M251 136 Q238 144 251 153" />
               <path id="part-rightEar" class="body-part" d="M319 136 Q332 144 319 153" />
             </svg>
@@ -592,7 +681,7 @@
       wrong = 0;
       playing = true;
       resetDrawing();
-      message.textContent = "Let’s play!";
+      message.textContent = "Let's play!";
       statusBox.textContent = "알파벳을 눌러 정답 스펠링을 맞혀보세요.";
       wrongCount.textContent = wrong;
       currentPart.textContent = "None";
@@ -604,11 +693,11 @@
       playing = false;
       updateKeyStates();
       if (win) {
-        message.textContent = "Great job!";
+        message.textContent = "You escaped!";
         statusBox.textContent = `성공! 정답은 ${answer} 입니다.`;
         speak(answer);
       } else {
-        message.textContent = "Try again!";
+        message.textContent = "Boo! Caught!";
         statusBox.textContent = `아쉬워요! 정답은 ${answer} 입니다.`;
         answer.split("").forEach(ch => guessed.add(ch));
         renderWord();
@@ -628,7 +717,7 @@
         showPart(wrong);
         wrong += 1;
         wrongCount.textContent = wrong;
-        showToast("Oops! Body part added!");
+        showToast("Spooky! Body part added!");
       }
 
       renderWord();
